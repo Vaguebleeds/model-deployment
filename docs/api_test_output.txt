@@ -1,0 +1,18 @@
+Testing API at http://127.0.0.1:5000
+
+1) GET /health
+   status=200  body={'status': 'ok'}
+
+2) GET /info
+   status=200  body={"feature_columns": ["Title_Mr", "Sex", "Title_Mrs", "Title_Miss", "Pclass_3", "HasCabin", "Fare", "FareGroup_VeryHigh"], "hyperparameters": {"max_depth": 7, "max_features": null, "min_samples_leaf": 3, "min_samples_split": 4, "n_estimators": 135}, "model_type": "RandomForestClassifier", "test_accuracy": 0.7989, "test_f1": 0.7391}
+
+3) POST /predict (single passenger)
+   status=200  body={'predictions': [{'survival_probability': 0.0352, 'survived': False}]}
+
+4) POST /predict (batch of 2 passengers)
+   status=200  body={'predictions': [{'survival_probability': 1.0, 'survived': True}, {'survival_probability': 0.0032, 'survived': False}]}
+
+5) POST /predict (missing fields -> expect 400)
+   status=400  body={'details': [{'missing_fields': ['Title_Mr', 'Title_Mrs', 'Title_Miss', 'Pclass_3', 'HasCabin', 'Fare', 'FareGroup_VeryHigh'], 'record_index': 0}], 'error': 'Missing required fields'}
+
+All tests passed.
