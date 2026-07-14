@@ -1,0 +1,22 @@
+{
+  "model_type": "RandomForestClassifier",
+  "hyperparameters": {
+    "max_depth": 7,
+    "max_features": null,
+    "min_samples_leaf": 3,
+    "min_samples_split": 4,
+    "n_estimators": 135
+  },
+  "feature_columns": [
+    "Title_Mr",
+    "Sex",
+    "Title_Mrs",
+    "Title_Miss",
+    "Pclass_3",
+    "HasCabin",
+    "Fare",
+    "FareGroup_VeryHigh"
+  ],
+  "test_accuracy": 0.7989,
+  "test_f1": 0.7391
+}
